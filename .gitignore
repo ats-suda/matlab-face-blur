@@ -1,0 +1,12 @@
+*.asv
+*.autosave
+.DS_Store
+Thumbs.db
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+
+# Publish the two README comparison images only; keep downloaded copies local.
+/samples/local/
+!/examples/artemis-ii-before.jpg
+!/examples/artemis-ii-after.jpg
