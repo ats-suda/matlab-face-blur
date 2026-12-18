@@ -37,10 +37,10 @@ view = uiaxes(layout,Tag="blurImageAxes");
 axis(view,"off");
 status = uilabel(layout,Text="画像を選ぶと編集を始められます。",WordWrap="on");
 
+window.Visible = "on";
 if inputFile ~= ""
     loadImage(inputFile);
 end
-window.Visible = "on";
 
     function openImage(~,~)
         [name, folder] = uigetfile({"*.jpg;*.jpeg;*.png","JPEG・PNG"}, "画像を開く");
@@ -52,6 +52,9 @@ window.Visible = "on";
 
     function loadImage(path)
         try
+            if contains(path,"://")
+                error("FaceBlur:RemoteSource","URLではなく、PC上のJPEGまたはPNGを指定してください。");
+            end
             [nextImage,nextAlpha] = readSource(path);
             absolutePath = canonicalImagePath(path);
         catch failure

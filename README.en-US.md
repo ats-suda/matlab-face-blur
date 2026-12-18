@@ -30,6 +30,14 @@ The editor uses Japanese labels:
 
 The editor honors JPEG orientation metadata when loading. Exported images are re-encoded, so original metadata such as EXIF is omitted.
 
+## Image data and privacy
+
+The editor reads, previews, and blurs images in MATLAB on your computer. It does not send images to a server or a generative AI service, and it does not use input or output images to train or retrain a model.
+
+Manual region selection and blurring use image processing. The optional face suggestion feature runs MATLAB's pretrained frontal-face detector locally and adds editable regions. [MathWorks face detector documentation](https://www.mathworks.com/help/vision/ref/vision.cascadeobjectdetector-system-object.html)
+
+Previews are processed in memory. The editor writes an image file only when you choose **別名で保存** (Save as), at the destination you select.
+
 ## Try a group photo
 
 The Artemis II crew demo applies lens-style defocus to four faces. Both comparison images are 960 × 1,200 pixels.
